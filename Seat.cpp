@@ -1,7 +1,7 @@
 #include <iostream>
 #include "seat.h"
 using namespace std;
-//This function set seats for booking
+
 bool Seat::book()
 {
 	if (booked)
