@@ -2,16 +2,16 @@
 #include <iostream>
 using namespace std;
 
-string Movie::getId() const {
-    return id;
+string Movie::getMovieID() const {
+    return movieID;
 }
 
 string Movie::getTitle() const {
     return title;
 }
 
-int Movie::getDurationMins() const {
-    return durationMins;
+int Movie::getDuration() const {
+    return durationinmins;
 }
 
 void Movie::display() const {
