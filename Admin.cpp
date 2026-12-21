@@ -11,6 +11,7 @@ void admin::displayMenu()
 	cout << "4. View All Shows" << endl;
 	cout << "5. View All Bookings" << endl;
 	cout << "6. Logout / Back to Main Menu" << endl;
+	cout << "=========================" << endl;
 
 }
 

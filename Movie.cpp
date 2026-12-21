@@ -2,19 +2,19 @@
 #include <iostream>
 using namespace std;
 
-string Movie::getMovieID() const {
+string movie::getMovieID() const {
     return movieID;
 }
 
-string Movie::getTitle() const {
+string movie::getTitle() const {
     return title;
 }
 
-int Movie::getDuration() const {
+int movie::getDuration() const {
     return durationinmins;
 }
 
-void Movie::display() const {
+void movie::display() const {
 	cout << "Movie Details: " << endl;
 	cout << "Movie ID: " << movieID << endl;
 	cout << "Movie Title: " << title << endl;

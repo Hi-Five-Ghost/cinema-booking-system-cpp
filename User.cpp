@@ -25,7 +25,7 @@ bool user::checkPassword(const string &inputPassword) const
 	}
 	return inputPassword == password;
 }
-
+	
 void user::displayInfo() const {
 	cout << "User Information: " << endl;
 	cout << "User ID: " << userID << endl;

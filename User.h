@@ -7,10 +7,10 @@ using namespace std;
 class user {
 protected:
 	string userID;
-	string Username;
+	string username;
 	string password;
 public:
-	user(string id = "", string name = "", string pass = "") : userID(id), Username(name), password(pass) {}
+	user(string id = "", string name = "", string pass = "") : userID(id), username(name), password(pass) {}
 	void getUserID() const;
 	void getUsername() const;
 	void getPassword() const;
