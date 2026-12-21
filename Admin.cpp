@@ -12,10 +12,10 @@ void admin::displayMenu()
 	cout << "5. View All Bookings" << endl;
 	cout << "6. Logout / Back to Main Menu" << endl;
 	cout << "=========================" << endl;
-
+	cout << endl;
 }
 
-void admin::displayInfo()
+void admin::displayInfo() const
 {
 	cout << "Role: Admin" << endl;
 }

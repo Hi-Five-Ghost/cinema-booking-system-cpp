@@ -7,7 +7,7 @@ class admin : public user {
 public:
 	admin (string id,string uname, string pass) : user(id, uname, pass) {}
 	void displayMenu() override;
-	void displayInfo() override;
+	void displayInfo() const override;
 };
 
 #endif

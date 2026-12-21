@@ -12,6 +12,7 @@ void customer::displayMenu()
 	cout << "5. View My Bookings" << endl;
 	cout << "6. Logout / Back to Main Menu" << endl;
 	cout << "============================" << endl;
+	cout << endl;
 }
 
 void customer::displayInfo() const
