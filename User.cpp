@@ -15,7 +15,7 @@ void user::getPassword() const {
 	cout << "Password: " << password << endl;
 }
 
-void user::checkPassword(const string &inputPassword) const
+bool user::checkPassword(const string &inputPassword) const
 {
 	if (inputPassword == password) {
 		cout << "Password is correct." << endl;
@@ -23,9 +23,10 @@ void user::checkPassword(const string &inputPassword) const
 	else {
 		cout << "Password is incorrect." << endl;
 	}
+	return inputPassword == password;
 }
 
-virtual void user::displayInfo() const {
+void user::displayInfo() const {
 	cout << "User Information: " << endl;
 	cout << "User ID: " << userID << endl;
 	cout << "Username: " << Username << endl;

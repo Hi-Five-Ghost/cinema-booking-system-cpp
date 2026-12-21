@@ -11,9 +11,9 @@ class Movie {
 
 public:
 	Movie(string id = "", string t = "", int d = 0) : movieID(id), title(t), durationinmins(d) {}
-	void getMovieID() const;
-	void getTitle() const;
-	void getDuration() const;
+	string getMovieID() const;
+	string getTitle() const;
+	int getDuration() const;
 	void display() const;
 };
 

@@ -1,5 +1,5 @@
-#ifndef MOVIE_H
-#define MOVIE_H
+#ifndef USER_H
+#define USER_H
 
 #include <string>
 using namespace std;
@@ -19,3 +19,5 @@ public:
 	virtual void displayMenu() = 0;
 
 };
+
+#endif
