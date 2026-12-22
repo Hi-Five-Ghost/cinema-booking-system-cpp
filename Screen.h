@@ -8,17 +8,17 @@ using namespace std;
 class Screen
 {
 private:
-    string screenId = "";
-    int rows = 0;
-    int cols = 0;
+    string screenId ;
+    int rows ;
+    int cols ;
 
 public:
-    void setScreenId(const string& id);
-    void setRows(int r);
-    void setCols(int c);
+    void setScreenId();
+    void setRows();
+    void setCols();
     string getScreenId() const;
     int getRows() const;
     int getCols() const;
-
-    vector<unique_ptr<Seat>> createSeats(double basePrice) const;
+    void createSeats(Seat* seats[]) ;
+    int getTotalSeats() const;
 };
