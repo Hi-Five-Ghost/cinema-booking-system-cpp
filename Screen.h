@@ -1,6 +1,4 @@
 #pragma once
-#include <vector>
-#include <memory>
 #include <string>
 #include "seat.h"
 using namespace std;
