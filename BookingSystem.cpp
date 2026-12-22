@@ -7,6 +7,9 @@ BookingSystem::BookingSystem() {
 	movieCount = 0;
 	userCount = 0;
 	currentUser = nullptr;
+	screen.setScreenId("S1");
+	screen.setRows(5);
+	screen.setCols(8);
 
 	for (int i = 0; i < MAX_USERS; i++) {
 		users[i] = nullptr;
@@ -69,6 +72,32 @@ int BookingSystem::findMovie(const string& id) const {
 	return -1;
 }
 
+int BookingSystem::selectMovie() const {
+	if (movieCount == 0) {
+		cout << "No movies found." << endl;
+		return -1;
+	}
+
+	viewMovies();
+	string movieId;
+	cout << "Enter Movie ID: ";
+	getline(cin, movieId);
+
+	const int movieIndex = findMovie(movieId);
+	if (movieIndex == -1) {
+		cout << "Movie not found." << endl;
+	}
+	return movieIndex;
+}
+
+void BookingSystem::initializeSeats(int movieIndex) {
+	if (seatsByMovie.size() < static_cast<size_t>(movieCount)) {
+		seatsByMovie.resize(movieCount);
+	}
+	if (seatsByMovie[movieIndex].empty()) {
+		seatsByMovie[movieIndex] = screen.createSeats(10.0);
+	}
+}
 
 void BookingSystem::seedUsers() {
 	if (userCount < MAX_USERS) {
@@ -235,6 +264,119 @@ void BookingSystem::viewMovies() const {
 	}
 }
 
+void BookingSystem::viewSeatMap() {
+	const int movieIndex = selectMovie();
+	if (movieIndex == -1) {
+		return;
+	}
+
+	initializeSeats(movieIndex);
+	cout << "Seat map for " << movies[movieIndex].getTitle()
+		<< " (O = available, X = booked)" << endl;
+	for (size_t i = 0; i < seatsByMovie[movieIndex].size(); i++) {
+		if (i % screen.getCols() == 0) {
+			cout << endl;
+		}
+		const Seat& seat = *seatsByMovie[movieIndex][i];
+		cout << "[" << seat.getSeatno() << ":"
+			<< (seat.isBooked() ? "X" : "O") << "] ";
+	}
+	cout << endl;
+}
+
+void BookingSystem::bookSeat() {
+	const int movieIndex = selectMovie();
+	if (movieIndex == -1) {
+		return;
+	}
+
+	initializeSeats(movieIndex);
+	cout << "Enter seat number (for example A1): ";
+	string seatNo;
+	getline(cin, seatNo);
+
+	Seat* selectedSeat = nullptr;
+	for (const auto& seat : seatsByMovie[movieIndex]) {
+		if (seat->getSeatno() == seatNo) {
+			selectedSeat = seat.get();
+			break;
+		}
+	}
+	if (selectedSeat == nullptr) {
+		cout << "Seat not found." << endl;
+		return;
+	}
+	if (!selectedSeat->book()) {
+		cout << "That seat is already booked." << endl;
+		return;
+	}
+
+	bookings.push_back({ currentUser->getUserID(), movies[movieIndex].getMovieID(),
+		selectedSeat->getSeatno(), selectedSeat->getPrice() });
+	cout << "Seat booked successfully. Price: $" << selectedSeat->getPrice() << endl;
+}
+
+void BookingSystem::cancelBooking() {
+	const int movieIndex = selectMovie();
+	if (movieIndex == -1) {
+		return;
+	}
+
+	const string userID = currentUser->getUserID();
+	const string movieID = movies[movieIndex].getMovieID();
+	bool hasBookings = false;
+	for (const BookingRecord& booking : bookings) {
+		if (booking.userID == userID && booking.movieID == movieID) {
+			if (!hasBookings) {
+				cout << "Your booked seats for this movie: ";
+				hasBookings = true;
+			}
+			cout << booking.seatNo << " ";
+		}
+	}
+	if (!hasBookings) {
+		cout << "You have no bookings for this movie." << endl;
+		return;
+	}
+
+	cout << endl << "Enter seat number to cancel: ";
+	string seatNo;
+	getline(cin, seatNo);
+	for (size_t i = 0; i < bookings.size(); i++) {
+		const BookingRecord& booking = bookings[i];
+		if (booking.userID == userID && booking.movieID == movieID && booking.seatNo == seatNo) {
+			initializeSeats(movieIndex);
+			for (const auto& seat : seatsByMovie[movieIndex]) {
+				if (seat->getSeatno() == seatNo) {
+					seat->release();
+					break;
+				}
+			}
+			bookings.erase(bookings.begin() + i);
+			cout << "Booking cancelled." << endl;
+			return;
+		}
+	}
+	cout << "You do not have a booking for that seat." << endl;
+}
+
+void BookingSystem::viewMyBookings() const {
+	const string userID = currentUser->getUserID();
+	bool found = false;
+	for (const BookingRecord& booking : bookings) {
+		if (booking.userID == userID) {
+			const int movieIndex = findMovie(booking.movieID);
+			cout << "Movie: " << (movieIndex == -1 ? booking.movieID : movies[movieIndex].getTitle())
+				<< " | Seat: " << booking.seatNo
+				<< " | Price: $" << booking.price << endl;
+			found = true;
+		}
+	}
+	if (!found) {
+		cout << "You have no bookings." << endl;
+	}
+}
+
 void BookingSystem::adminMenu() {
 	while (currentUser != nullptr) {
 		currentUser->displayMenu(); // polymorphic call
@@ -277,16 +419,16 @@ void BookingSystem::customerMenu() {
 			viewMovies();
 			break;
 		case 2:
-			cout << "Seat Map -> hook Hasnain's Screen/Seat here." << endl;
+			viewSeatMap();
 			break;
 		case 3:
-			cout << "Book Seat -> hook Hasnain's Booking here." << endl;
+			bookSeat();
 			break;
 		case 4:
-			cout << "Cancel Booking -> hook Hasnain's Booking here." << endl;
+			cancelBooking();
 			break;
 		case 5:
-			currentUser->displayInfo();
+			viewMyBookings();
 			break;
 		case 6:
 			currentUser = nullptr;

@@ -5,16 +5,28 @@
 #include "Admin.h"
 #include "Customer.h"
 #include "Movie.h"
+#include "Screen.h"
 #include <string>
+#include <vector>
 using namespace std;
 
 class BookingSystem {
 private:
+	struct BookingRecord {
+		string userID;
+		string movieID;
+		string seatNo;
+		double price;
+	};
+
 	static const int MAX_MOVIES = 50;
 	static const int MAX_USERS = 100;
 
 	movie movies[MAX_MOVIES];
 	int movieCount;
+	Screen screen;
+	vector<vector<unique_ptr<Seat>>> seatsByMovie;
+	vector<BookingRecord> bookings;
 
 	user* users[MAX_USERS];
 	string passwords[MAX_USERS];
@@ -25,6 +37,8 @@ private:
 	int readMenuChoice(int minVal, int maxVal) const;
 	int findUser(const string& nameOrId) const;
 	int findMovie(const string& id) const;
+	int selectMovie() const;
+	void initializeSeats(int movieIndex);
 
 	void seedUsers();
 	void loadUsers();
@@ -35,6 +49,10 @@ private:
 	void registerCustomer();
 	void addMovie();
 	void viewMovies() const;
+	void viewSeatMap();
+	void bookSeat();
+	void cancelBooking();
+	void viewMyBookings() const;
 
 	void adminMenu();
 	void customerMenu();
