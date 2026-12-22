@@ -1,29 +1,26 @@
+#include "Seat.h"
 #include <iostream>
-#include "seat.h"
-using namespace std;
+#include <stdexcept>
 
-bool Seat::book()
+
+void Seat::setSeatNo(const string& no) { seatNo = no; }
+string Seat::getSeatNo() const { return seatNo; }
+
+void Seat::setPrice(double& baseprice)
 {
-	if (booked)
-		return false;
-	booked = true;
-	return true;
+    price = baseprice;
 }
 
-void Seat::release() {
-	booked = false;
+
+void Seat::book()
+{
+    if (booked = false) throw runtime_error("Seat already booked");
+    booked = true;
 }
 
-bool Seat::isBooked()  {
-	return booked;
-}
+void Seat::release() { booked = false; }
+bool Seat::isBooked() const { return booked; }
 
-string Seat::getSeatno()  {
-	return seatno;
-}
 
-double Seat::getPrice()  {
-	return price; 
-}
 
 
