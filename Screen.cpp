@@ -1,41 +1,46 @@
 #include "Screen.h"
-#include <iostream>
 #include "RegularSeat.h"
 #include "PremiumSeat.h"
+#include <stdexcept>
 
-void Screen::setScreenId()
+void Screen::setScreenId(const string& id)
 {
-    cout << "Enter screenId: ";
-    getline(cin, screenId);
-    cin.ignore();
+    screenId = id;
 }
 
-void Screen::setRows()
+void Screen::setRows(int rowCount)
 {
-    cout << "Enter number of rows: ";
-    cin >> rows;
+    if (rowCount <= 0 || rowCount > 26) {
+        throw invalid_argument("Rows must be between 1 and 26.");
+    }
+    rows = rowCount;
 }
 
-void Screen::setCols()
+void Screen::setCols(int columnCount)
 {
-    cout << "Enter no of columns: ";
-    cin >> cols;
+    if (columnCount <= 0) {
+        throw invalid_argument("Columns must be positive.");
+    }
+    cols = columnCount;
 }
 
 string Screen::getScreenId() const { return screenId; }
 int Screen::getRows() const { return rows; }
 int Screen::getCols() const { return cols; }
 
-void Screen:: createSeats(Seat* seats[])  {
+void Screen::createSeats(Seat* seats[]) const {
     for (int i = 0; i < rows * cols; i++) {
-        int r = i / cols;
-        int c = i % cols;
-        string seatNo = string(1, 'A' + r) + to_string(c + 1);
+        const int row = i / cols;
+        const string seatNo = string(1, 'A' + row) + to_string(i % cols + 1);
+        const double basePrice = 10.0;
 
-        if (r < 2)      // first row is premium
+        if (row < 2) {
             seats[i] = new PremiumSeat(seatNo);
-        else
+        }
+        else {
             seats[i] = new RegularSeat(seatNo);
+        }
+        seats[i]->setPrice(basePrice);
     }
 }
 

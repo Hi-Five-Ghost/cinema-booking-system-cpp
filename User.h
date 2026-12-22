@@ -11,9 +11,9 @@ protected:
 	string password;
 public:
 	user(string id = "", string name = "", string pass = "") : userID(id), username(name), password(pass) {}
-	void getUserID() const;
-	void getUsername() const;
-	void getPassword() const;
+	const string& getUserID() const;
+	const string& getUsername() const;
+	const string& getPassword() const;
 	bool checkPassword(const string& inputPassword) const;
 	virtual void displayInfo() const;
 	virtual void displayMenu() = 0;

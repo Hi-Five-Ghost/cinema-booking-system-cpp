@@ -1,8 +1,9 @@
 #pragma once
-#include "seat.h"                                                   
+#include "Seat.h"
 
-class Premium : public Seat
+class PremiumSeat : public Seat
 {
 public:
+    explicit PremiumSeat(const string& seatNo) : Seat(seatNo) {}
     double getPrice() const override;
 };

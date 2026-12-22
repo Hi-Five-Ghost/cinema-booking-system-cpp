@@ -6,17 +6,17 @@ class Seat
 {
 protected:
     string seatNo;
-    double price ;
+    double price;
     bool booked;
 
 public:
-    Seat(const string& seatNo) : seatNo(seatNo), booked(false) {}
-    void setSeatNo(const string& no);
+    explicit Seat(const string& number) : seatNo(number), price(0.0), booked(false) {}
+    void setSeatNo(const string& number);
     string getSeatNo() const;
-    void setPrice(double& baseprice);
-    void book();
+    void setPrice(double basePrice);
+    bool book();
     void release();
     bool isBooked() const;
-    virtual double getPrice() const = 0;
+    virtual double getPrice() const;
     virtual ~Seat() = default;
 };

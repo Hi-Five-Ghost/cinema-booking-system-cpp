@@ -1,9 +1,9 @@
-#include "Movie.h"
-#include <iostream>
-using namespace std;
+#include "BookingSystem.h"
 
 int main() {
-    movie m1("M1", "Interstellar", 169);
-    m1.display();
+
+    BookingSystem cinemaSystem;
+    cinemaSystem.run();
+
     return 0;
 }

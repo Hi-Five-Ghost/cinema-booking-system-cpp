@@ -1,25 +1,25 @@
 #include "Seat.h"
-#include <iostream>
-#include <stdexcept>
 
-
-void Seat::setSeatNo(const string& no) { seatNo = no; }
+void Seat::setSeatNo(const string& number) { seatNo = number; }
 string Seat::getSeatNo() const { return seatNo; }
 
-void Seat::setPrice(double& baseprice)
+void Seat::setPrice(double basePrice)
 {
-    price = baseprice;
+    price = basePrice;
 }
 
-
-void Seat::book()
+bool Seat::book()
 {
-    if (booked = false) throw runtime_error("Seat already booked");
+    if (booked) {
+        return false;
+    }
     booked = true;
+    return true;
 }
 
 void Seat::release() { booked = false; }
 bool Seat::isBooked() const { return booked; }
+double Seat::getPrice() const { return price; }
 
 
 

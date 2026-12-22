@@ -28,6 +28,12 @@ BookingSystem::~BookingSystem() {
 	saveMovies();
 	saveUsers();
 
+	for (vector<Seat*>& movieSeats : seatsByMovie) {
+		for (Seat* seat : movieSeats) {
+			delete seat;
+		}
+	}
+
 	for (int i = 0; i < userCount; i++) {
 		delete users[i];
 		users[i] = nullptr;
@@ -95,7 +101,8 @@ void BookingSystem::initializeSeats(int movieIndex) {
 		seatsByMovie.resize(movieCount);
 	}
 	if (seatsByMovie[movieIndex].empty()) {
-		seatsByMovie[movieIndex] = screen.createSeats(10.0);
+		seatsByMovie[movieIndex].resize(screen.getTotalSeats(), nullptr);
+		screen.createSeats(seatsByMovie[movieIndex].data());
 	}
 }
 
@@ -278,7 +285,7 @@ void BookingSystem::viewSeatMap() {
 			cout << endl;
 		}
 		const Seat& seat = *seatsByMovie[movieIndex][i];
-		cout << "[" << seat.getSeatno() << ":"
+		cout << "[" << seat.getSeatNo() << ":"
 			<< (seat.isBooked() ? "X" : "O") << "] ";
 	}
 	cout << endl;
@@ -296,9 +303,9 @@ void BookingSystem::bookSeat() {
 	getline(cin, seatNo);
 
 	Seat* selectedSeat = nullptr;
-	for (const auto& seat : seatsByMovie[movieIndex]) {
-		if (seat->getSeatno() == seatNo) {
-			selectedSeat = seat.get();
+	for (Seat* seat : seatsByMovie[movieIndex]) {
+		if (seat->getSeatNo() == seatNo) {
+			selectedSeat = seat;
 			break;
 		}
 	}
@@ -312,7 +319,7 @@ void BookingSystem::bookSeat() {
 	}
 
 	bookings.push_back({ currentUser->getUserID(), movies[movieIndex].getMovieID(),
-		selectedSeat->getSeatno(), selectedSeat->getPrice() });
+		selectedSeat->getSeatNo(), selectedSeat->getPrice() });
 	cout << "Seat booked successfully. Price: $" << selectedSeat->getPrice() << endl;
 }
 
@@ -346,8 +353,8 @@ void BookingSystem::cancelBooking() {
 		const BookingRecord& booking = bookings[i];
 		if (booking.userID == userID && booking.movieID == movieID && booking.seatNo == seatNo) {
 			initializeSeats(movieIndex);
-			for (const auto& seat : seatsByMovie[movieIndex]) {
-				if (seat->getSeatno() == seatNo) {
+			for (Seat* seat : seatsByMovie[movieIndex]) {
+				if (seat->getSeatNo() == seatNo) {
 					seat->release();
 					break;
 				}

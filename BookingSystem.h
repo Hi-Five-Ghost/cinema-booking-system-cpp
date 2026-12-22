@@ -25,7 +25,7 @@ private:
 	movie movies[MAX_MOVIES];
 	int movieCount;
 	Screen screen;
-	vector<vector<unique_ptr<Seat>>> seatsByMovie;
+	vector<vector<Seat*>> seatsByMovie;
 	vector<BookingRecord> bookings;
 
 	user* users[MAX_USERS];

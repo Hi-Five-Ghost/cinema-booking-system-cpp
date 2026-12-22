@@ -3,16 +3,16 @@
 #include <string>
 using namespace std;
 
-void user::getUserID() const {
-	cout << "User ID: " << userID << endl;
+const string& user::getUserID() const {
+	return userID;
 }
 
-void user::getUsername() const {
-	cout << "Username: " << Username << endl;
+const string& user::getUsername() const {
+	return username;
 }
 
-void user::getPassword() const {
-	cout << "Password: " << password << endl;
+const string& user::getPassword() const {
+	return password;
 }
 
 bool user::checkPassword(const string &inputPassword) const
@@ -29,5 +29,5 @@ bool user::checkPassword(const string &inputPassword) const
 void user::displayInfo() const {
 	cout << "User Information: " << endl;
 	cout << "User ID: " << userID << endl;
-	cout << "Username: " << Username << endl;
+	cout << "Username: " << username << endl;
 }

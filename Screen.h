@@ -1,22 +1,22 @@
 #pragma once
 #include <string>
-#include "seat.h"
+#include "Seat.h"
 using namespace std;
 
 class Screen
 {
 private:
-    string screenId ;
-    int rows ;
-    int cols ;
+    string screenId = "S1";
+    int rows = 5;
+    int cols = 8;
 
 public:
-    void setScreenId();
-    void setRows();
-    void setCols();
+    void setScreenId(const string& id);
+    void setRows(int rowCount);
+    void setCols(int columnCount);
     string getScreenId() const;
     int getRows() const;
     int getCols() const;
-    void createSeats(Seat* seats[]) ;
+    void createSeats(Seat* seats[]) const;
     int getTotalSeats() const;
 };
