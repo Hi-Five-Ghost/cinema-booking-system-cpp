@@ -12,8 +12,16 @@ using namespace std;
 
 class BookingSystem {
 private:
+	struct ShowRecord {
+		string showID;
+		string movieID;
+		string date;
+		string startTime;
+	};
+
 	struct BookingRecord {
 		string userID;
+		string showID;
 		string movieID;
 		string seatNo;
 		double price;
@@ -25,7 +33,8 @@ private:
 	movie movies[MAX_MOVIES];
 	int movieCount;
 	Screen screen;
-	vector<vector<Seat*>> seatsByMovie;
+	vector<ShowRecord> shows;
+	vector<vector<Seat*>> seatsByShow;
 	vector<BookingRecord> bookings;
 
 	user* users[MAX_USERS];
@@ -38,7 +47,8 @@ private:
 	int findUser(const string& nameOrId) const;
 	int findMovie(const string& id) const;
 	int selectMovie() const;
-	void initializeSeats(int movieIndex);
+	int selectShow() const;
+	void initializeSeats(int showIndex);
 
 	void seedUsers();
 	void loadUsers();
@@ -49,6 +59,9 @@ private:
 	void registerCustomer();
 	void addMovie();
 	void viewMovies() const;
+	void addShow();
+	void viewShows() const;
+	void viewAllBookings() const;
 	void viewSeatMap();
 	void bookSeat();
 	void cancelBooking();
