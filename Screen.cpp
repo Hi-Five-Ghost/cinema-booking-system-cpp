@@ -1,48 +1,44 @@
 #include "Screen.h"
+#include <iostream>
 #include "RegularSeat.h"
 #include "PremiumSeat.h"
-#include <stdexcept>
 
-void Screen::setScreenId(const string& id)
+void Screen::setScreenId()
 {
-    screenId = id;
+    cout << "Enter screenId: ";
+    getline(cin, screenId);
+    cin.ignore();
 }
 
-void Screen::setRows(int r)
+void Screen::setRows()
 {
-    if (r <= 0 || r > 26) throw invalid_argument("Rows must be 1 to 26");
-    rows = r;
+    cout << "Enter number of rows: ";
+    cin >> rows;
 }
 
-void Screen::setCols(int c)
+void Screen::setCols()
 {
-    if (c <= 0) throw invalid_argument("Columns must be positive");
-    cols = c;
+    cout << "Enter no of columns: ";
+    cin >> cols;
 }
 
 string Screen::getScreenId() const { return screenId; }
 int Screen::getRows() const { return rows; }
 int Screen::getCols() const { return cols; }
 
-vector<unique_ptr<Seat>> Screen::createSeats(double basePrice) const
-{
-    vector<unique_ptr<Seat>> seats;
+void Screen:: createSeats(Seat* seats[])  {
+    for (int i = 0; i < rows * cols; i++) {
+        int r = i / cols;
+        int c = i % cols;
+        string seatNo = string(1, 'A' + r) + to_string(c + 1);
 
-    for (int r = 0; r < rows; r++)
-    {
-        for (int c = 0; c < cols; c++)
-        {
-            unique_ptr<Seat> s;
-
-            if (rows > 2 && r >= rows - 2)
-                s = make_unique<Premium>();
-            else
-                s = make_unique<Regular>();
-
-            s->setSeatNo(char('A' + r) + to_string(c + 1));
-            s->setPrice(basePrice);
-            seats.push_back(move(s));
-        }
+        if (r < 2)      // first row is premium
+            seats[i] = new PremiumSeat(seatNo);
+        else
+            seats[i] = new RegularSeat(seatNo);
     }
-    return seats;
+}
+
+int Screen::getTotalSeats()const {
+    return rows * cols;
 }
