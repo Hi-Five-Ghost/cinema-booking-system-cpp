@@ -1,17 +1,22 @@
 #pragma once
-using namespace std;
 #include <string>
-class Seat {
-private:
-    string seatno;
-    double price;
+using namespace std;
+
+class Seat
+{
+protected:
+    string seatNo;
+    double price ;
     bool booked;
 
 public:
-    Seat(string sn): seatno(sn),booked(false){}
-    string getSeatno();
-    bool book();
+    Seat(const string& seatNo) : seatNo(seatNo), booked(false) {}
+    void setSeatNo(const string& no);
+    string getSeatNo() const;
+    void setPrice(double& baseprice);
+    void book();
     void release();
-    bool isBooked();
-    double getPrice()const;
+    bool isBooked() const;
+    virtual double getPrice() const = 0;
+    virtual ~Seat() = default;
 };
